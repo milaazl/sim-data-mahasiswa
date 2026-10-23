@@ -1,0 +1,25 @@
+# Dependensi & tool lokal
+node_modules/
+vendor/
+package-lock.json
+
+# Konfigurasi lokal
+.env
+.env.*
+config/config.local.php
+
+# Log & cache
+*.log
+.cache/
+tmp/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# File sementara
+*.tmp
+*.bak

@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Laporan Tugas 2 — SIAKAD Mini</title>
+<style>
+    @page {
+        size: A4;
+        margin: 16mm 15mm 15mm;
+    }
+
+    @page :first {
+        margin: 0;
+    }
+
+    :root {
+        --navy: #0b1220;
+        --blue: #2563eb;
+        --blue-dark: #1d4ed8;
+        --sky: #dbeafe;
+        --ink: #172033;
+        --soft: #5b6b82;
+        --line: #dfe6f1;
+        --bg-soft: #f6f8fc;
+        --green: #047857;
+        --amber: #b45309;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 10.2pt;
+        line-height: 1.58;
+        color: var(--ink);
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    p {
+        margin: 0 0 8px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        margin: 0;
+        color: var(--navy);
+    }
+
+    h2 {
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        font-size: 17pt;
+        letter-spacing: -.025em;
+        border-bottom: 2px solid var(--line);
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    h2 .num {
+        display: inline-block;
+        margin-right: 7px;
+        font-size: 10pt;
+        color: var(--blue);
+        vertical-align: 3px;
+    }
+
+    h3 {
+        margin: 15px 0 6px;
+        font-size: 11.5pt;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    h4 {
+        margin: 11px 0 4px;
+        font-size: 10.5pt;
+    }
+
+    ul,
+    ol {
+        margin: 6px 0 9px;
+        padding-left: 18px;
+    }
+
+    li {
+        margin: 3px 0;
+    }
+
+    a {
+        color: var(--blue-dark);
+        text-decoration: none;
+    }
+
+    .page {
+        page-break-after: auto;
+    }
+
+    .page.page-break {
+        break-before: page;
+    }
+
+    .page:last-child {
+        page-break-after: auto;
+    }
+
+    .page-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8mm;
+        padding-bottom: 3mm;
+        font-size: 7.8pt;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        color: #8390a4;
+        border-bottom: 1px solid var(--line);
+        break-after: avoid;
+    }
+
+    .page-label strong {
+        color: var(--blue);
+    }
+
+    .lead {
+        font-size: 10.8pt;
+        line-height: 1.7;
+        color: #3e4c63;
+    }
+
+    .muted {
+        color: var(--soft);
+    }
+
+    .small {
+        font-size: 8.5pt;
+    }
+
+    .cover {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 210mm;
+        min-height: 296mm;
+        overflow: hidden;
+        padding: 25mm 22mm 18mm;
+        color: #fff;
+        background:
+            radial-gradient(circle at 86% 8%, rgba(37, 99, 235, .48), transparent 28%),
+            radial-gradient(circle at 8% 96%, rgba(124, 58, 237, .32), transparent 29%),
+            linear-gradient(145deg, #070d18 0%, #0d1a30 55%, #12284b 100%);
+        page-break-after: always;
+    }
+
+    .cover::before {
+        content: "";
+        position: absolute;
+        top: 86mm;
+        right: -52mm;
+        width: 170mm;
+        height: 170mm;
+        border: 26mm solid rgba(255, 255, 255, .026);
+        border-radius: 50%;
+    }
+
+    .cover::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: rgba(255, 255, 255, .12);
+    }
+
+    .cover-brand {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 4mm;
+    }
+
+    .cover-logo {
+        display: grid;
+        place-items: center;
+        width: 15mm;
+        height: 15mm;
+        font-size: 17pt;
+        font-weight: 800;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 4mm;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        box-shadow: 0 6mm 16mm rgba(37, 99, 235, .3);
+    }
+
+    .cover-brand strong {
+        display: block;
+        font-size: 13pt;
+        letter-spacing: -.02em;
+    }
+
+    .cover-brand small {
+        display: block;
+        margin-top: 1mm;
+        font-size: 8pt;
+        color: #9db0cb;
+    }
+
+    .cover-main {
+        position: relative;
+        z-index: 1;
+        margin: auto 0;
+        padding: 18mm 0;
+    }
+
+    .cover-kicker {
+        display: inline-block;
+        margin-bottom: 7mm;
+        padding: 2mm 3.5mm;
+        font-size: 7.5pt;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: #bfdbfe;
+        border: 1px solid rgba(147, 197, 253, .18);
+        border-radius: 99px;
+        background: rgba(37, 99, 235, .15);
+    }
+
+    .cover h1 {
+        max-width: 155mm;
+        font-size: 30pt;
+        font-weight: 750;
+        line-height: 1.08;
+        letter-spacing: -.05em;
+        color: #fff;
+    }
+
+    .cover h1 span {
+        color: #93c5fd;
+    }
+
+    .cover-subtitle {
+        max-width: 145mm;
+        margin-top: 6mm;
+        font-size: 12pt;
+        line-height: 1.6;
+        color: #a9b8d0;
+    }
+
+    .cover-meta {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 5mm 10mm;
+        margin-top: 8mm;
+        padding-top: 7mm;
+        border-top: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .cover-meta div {
+        display: flex;
+        flex-direction: column;
+        gap: .5mm;
+    }
+
+    .cover-meta small {
+        font-size: 7.3pt;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: #7f96b6;
+    }
+
+    .cover-meta strong {
+        font-size: 10.5pt;
+        font-weight: 600;
+        color: #edf4ff;
+    }
+
+    .cover-footer {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 8mm;
+        padding-top: 4mm;
+        font-size: 7.5pt;
+        color: #7f96b6;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .cover-footer .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 2mm;
+    }
+
+    .cover-footer .status::before {
+        content: "";
+        width: 1.8mm;
+        height: 1.8mm;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 0 1.5mm rgba(52, 211, 153, .12);
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5mm;
+    }
+
+    .info-box {
+        padding: 4mm 4.5mm;
+        border: 1px solid var(--line);
+        border-radius: 3mm;
+        background: var(--bg-soft);
+    }
+
+    .info-box h4 {
+        margin-top: 0;
+        font-size: 9.5pt;
+    }
+
+    .info-box p,
+    .info-box li {
+        font-size: 8.8pt;
+        line-height: 1.55;
+        color: var(--soft);
+    }
+
+    .callout {
+        margin: 4mm 0;
+        padding: 4mm 5mm;
+        font-size: 8.8pt;
+        line-height: 1.55;
+        color: #1e3a5f;
+        border-left: 1.2mm solid #60a5fa;
+        border-radius: 0 2mm 2mm 0;
+        background: #f2f7ff;
+    }
+
+    .callout strong {
+        color: #1e40af;
+    }
+
+    .callout.warn {
+        color: #7c4a03;
+        border-left-color: #f59e0b;
+        background: #fffbeb;
+    }
+
+    .callout.warn strong {
+        color: #92400e;
+    }
+
+    table {
+        width: 100%;
+        margin: 3mm 0 4mm;
+        font-size: 8.6pt;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 2.2mm 2.5mm;
+        text-align: left;
+        vertical-align: top;
+        border: 1px solid var(--line);
+    }
+
+    th {
+        font-size: 7.4pt;
+        font-weight: 700;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #516077;
+        background: #f1f5fa;
+    }
+
+    .test-table td,
+    .test-table th {
+        padding: 1.4mm 2.5mm;
+    }
+
+    td code,
+    p code,
+    li code {
+        padding: .4mm 1.2mm;
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 8.2pt;
+        color: #1e3a8a;
+        border-radius: 1mm;
+        background: #eef4ff;
+    }
+
+    pre {
+        margin: 3mm 0 4mm;
+        padding: 3.5mm 4mm;
+        overflow: hidden;
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 7.4pt;
+        line-height: 1.55;
+        color: #dbeafe;
+        border: 1px solid #1e3357;
+        border-radius: 2.5mm;
+        background: #0b1322;
+        white-space: pre-wrap;
+    }
+
+    pre .comment {
+        color: #7f97b8;
+    }
+
+    pre .keyword {
+        color: #93c5fd;
+    }
+
+    pre .string {
+        color: #86efac;
+    }
+
+    .code-caption {
+        margin: -2mm 0 4mm;
+        font-size: 7.5pt;
+        color: #8290a4;
+    }
+
+    .figure {
+        margin: 4mm 0 3mm;
+    }
+
+    .figure img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        max-height: 100mm;
+        height: auto;
+        margin-left: auto;
+        margin-right: auto;
+        border: 1px solid #d7e0ed;
+        border-radius: 2.5mm;
+        box-shadow: 0 2mm 6mm rgba(15, 23, 42, .08);
+    }
+
+    .figure-row .figure img {
+        max-height: none;
+        width: 46%;
+    }
+
+    .figure figcaption {
+        margin-top: 2mm;
+        font-size: 8pt;
+        line-height: 1.5;
+        color: var(--soft);
+        text-align: center;
+    }
+
+    .figure.small-figure {
+        width: 78%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .figure.detail-fig img {
+        max-height: 88mm;
+    }
+
+    .figure.english-fig img {
+        max-height: 94mm;
+    }
+
+    .figure.two-up {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
+    }
+
+    .figure.two-up figcaption {
+        grid-column: 1 / -1;
+    }
+
+    .figure-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
+        align-items: start;
+    }
+
+    .figure-row .figure {
+        margin-top: 0;
+    }
+
+    .flow {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5mm;
+        margin: 4mm 0;
+    }
+
+    .flow-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 3mm;
+        padding: 2.6mm 3mm;
+        font-size: 8.7pt;
+        line-height: 1.45;
+        border: 1px solid var(--line);
+        border-radius: 2mm;
+        background: #fbfcff;
+    }
+
+    .flow-step b {
+        display: grid;
+        place-items: center;
+        width: 6mm;
+        height: 6mm;
+        flex: 0 0 auto;
+        font-size: 7.2pt;
+        color: #fff;
+        border-radius: 50%;
+        background: var(--blue);
+    }
+
+    .flow-step span {
+        color: #4a5b74;
+    }
+
+    .flow-step strong {
+        color: var(--ink);
+    }
+
+    .flow-arrow {
+        margin-left: 6.8mm;
+        font-size: 9pt;
+        line-height: 1;
+        color: #9aabc0;
+    }
+
+    .chip {
+        display: inline-block;
+        padding: .8mm 2.2mm;
+        font-size: 7.2pt;
+        font-weight: 700;
+        color: #1d4ed8;
+        border-radius: 99px;
+        background: #eaf2ff;
+    }
+
+    .chip.green {
+        color: #047857;
+        background: #e8f8f2;
+    }
+
+    .checklist {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5mm 5mm;
+        margin: 3mm 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .checklist li {
+        position: relative;
+        padding-left: 5mm;
+        font-size: 8.7pt;
+        color: #43536a;
+    }
+
+    .checklist li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: -.2mm;
+        font-weight: 800;
+        color: var(--green);
+    }
+
+    .conclusion {
+        margin-top: 5mm;
+        padding: 5mm;
+        border: 1px solid #cfe0fb;
+        border-radius: 3mm;
+        background: linear-gradient(135deg, #f5f9ff, #eef5ff);
+    }
+
+    .conclusion h3 {
+        margin-top: 0;
+    }
+
+    .signature {
+        margin-top: 2mm;
+        font-size: 8.8pt;
+        text-align: right;
+        color: #4a5b74;
+    }
+
+    .signature div {
+        display: inline-block;
+        width: 58mm;
+        text-align: center;
+    }
+
+    .signature .line {
+        height: 9mm;
+        border-bottom: 1px solid #9aa8bd;
+    }
+
+    .signature strong {
+        display: block;
+        color: var(--ink);
+    }
+
+    .footer-note {
+        display: none;
+    }
+
+    .avoid-break {
+        page-break-inside: avoid;
+    }
+
+    @media print {
+        .page {
+            break-after: auto;
+        }
+
+        .page.page-break {
+            break-before: page;
+        }
+
+        .page:last-child {
+            break-after: auto;
+        }
+
+        .figure,
+        .info-box,
+        .flow-step,
+        table,
+        pre,
+        .signature {
+            break-inside: avoid;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- ====================================================================== -->
+<!-- COVER                                                                  -->
+<!-- ====================================================================== -->
+<section class="cover">
+    <div class="cover-brand">
+        <div class="cover-logo">S</div>
+        <div>
+            <strong>SIAKAD Mini</strong>
+            <small>Sistem Informasi Data Mahasiswa</small>
+        </div>
+    </div>
+
+    <div class="cover-main">
+        <span class="cover-kicker">Laporan Tugas 2 · Sistem Informasi Manajemen Data</span>
+        <h1>Sistem Informasi Manajemen Data Sederhana <span>Berbasis PHP &amp; MySQL</span></h1>
+        <p class="cover-subtitle">
+            Studi kasus pengelolaan data mahasiswa dengan otentikasi session,
+            operasi CRUD, validasi server-side, dan antarmuka dua bahasa.
+        </p>
+
+        <div class="cover-meta">
+            <div>
+                <small>Disusun oleh</small>
+                <strong>Karmilazulianti</strong>
+            </div>
+            <div>
+                <small>Nomor Induk Mahasiswa</small>
+                <strong>10124232</strong>
+            </div>
+            <div>
+                <small>Nama Aplikasi</small>
+                <strong>SIAKAD Mini</strong>
+            </div>
+            <div>
+                <small>Teknologi</small>
+                <strong>PHP 8 · MySQL/MariaDB · PDO</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="cover-footer">
+        <span>Tahun Akademik 2026/2027</span>
+        <span class="status">Aplikasi teruji dan berjalan</span>
+    </div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 1. PENDAHULUAN                                                         -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>SIAKAD Mini · Sistem Informasi Data Mahasiswa</span></div>
+
+    <h2><span class="num">01</span>Pendahuluan</h2>
+
+    <p class="lead">
+        Pengelolaan data mahasiswa merupakan kebutuhan dasar sebuah program studi.
+        Pencatatan manual menggunakan spreadsheet rentan terhadap duplikasi data,
+        kesalahan input, dan sulit diakses secara terpusat. Karena itu, dibuatlah
+        <strong>SIAKAD Mini</strong>, sebuah sistem informasi sederhana berbasis web
+        yang memungkinkan pengguna mengelola data mahasiswa secara aman dan terorganisir.
+    </p>
+
+    <h3>1.1 Tujuan</h3>
+    <ul>
+        <li>Membangun aplikasi CRUD data mahasiswa menggunakan PHP murni dan MySQL/MariaDB.</li>
+        <li>Menerapkan otentikasi berbasis <code>$_SESSION</code> untuk melindungi halaman data.</li>
+        <li>Menerapkan validasi server-side, sanitasi input, dan prepared statement.</li>
+        <li>Menyediakan antarmuka dua bahasa (Indonesia dan Inggris) yang tersimpan di session.</li>
+        <li>Menghasilkan dokumentasi berupa laporan dan screenshot antarmuka aplikasi.</li>
+    </ul>
+
+    <h3>1.2 Ruang Lingkup</h3>
+    <div class="grid-2">
+        <div class="info-box">
+            <h4>Data yang dikelola</h4>
+            <ul>
+                <li>NIM, nama lengkap, dan jenis kelamin</li>
+                <li>Tanggal lahir, program studi, dan status</li>
+                <li>Email, nomor HP, dan alamat</li>
+            </ul>
+        </div>
+        <div class="info-box">
+            <h4>Fitur utama</h4>
+            <ul>
+                <li>Login dan logout dengan session</li>
+                <li>Create, Read, Update, Delete</li>
+                <li>Pencarian, filter, dan paginasi</li>
+                <li>Pergantian bahasa ID/EN</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>1.3 Teknologi yang Digunakan</h3>
+    <table>
+        <thead>
+            <tr><th style="width:27%">Komponen</th><th style="width:30%">Teknologi</th><th>Keterangan</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Bahasa backend</td><td>PHP 8.2 native</td><td>Tanpa framework, menggunakan PDO</td></tr>
+            <tr><td>Basis data</td><td>MySQL/MariaDB</td><td>Diuji pada MariaDB 10.4.32</td></tr>
+            <tr><td>Frontend</td><td>HTML5, CSS3, JavaScript vanilla</td><td>Responsif, tanpa CDN</td></tr>
+            <tr><td>Web server</td><td>Apache (XAMPP) / PHP built-in server</td><td>Mendukung sub-folder dan root</td></tr>
+            <tr><td>Keamanan</td><td>Session, CSRF, PDO prepared statement</td><td>Password di-hash dengan bcrypt</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout">
+        <strong>Studi kasus:</strong> pengelolaan data mahasiswa pada sebuah program studi.
+        Aplikasi dapat dijalankan langsung melalui XAMPP maupun PHP built-in server.
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 2. ARSITEKTUR & ALUR                                                   -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Arsitektur &amp; Alur Program</span></div>
+
+    <h2><span class="num">02</span>Arsitektur &amp; Alur Program</h2>
+
+    <h3>2.1 Arsitektur Aplikasi</h3>
+    <p>
+        Aplikasi menggunakan pola sederhana <em>request–response</em>. Browser mengirim
+        request ke skrip PHP, skrip memproses session, validasi, dan query PDO, lalu
+        mengembalikan HTML. Seluruh output dinamis di-escape sebelum ditampilkan.
+    </p>
+
+    <div class="flow">
+        <div class="flow-step"><b>1</b><span><strong>Browser</strong> — mengirim form POST/GET dan cookie session.</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step"><b>2</b><span><strong>PHP</strong> — memuat konfigurasi, memulai session, dan memeriksa autentikasi.</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step"><b>3</b><span><strong>Validasi</strong> — sanitasi input, cek required/format/duplikasi, verifikasi CSRF.</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step"><b>4</b><span><strong>PDO / MySQL</strong> — menjalankan query prepared statement ke tabel <code>students</code>.</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step"><b>5</b><span><strong>Response</strong> — redirect + flash message, atau render HTML dengan data ter-escape.</span></div>
+    </div>
+
+    <h3>2.2 Alur Login dan Proteksi Session</h3>
+    <ol>
+        <li>Pengguna membuka halaman yang dilindungi; <code>require_auth()</code> memeriksa <code>$_SESSION['user']</code>.</li>
+        <li>Jika belum login, URL tujuan disimpan dan pengguna diarahkan ke <code>login.php</code>.</li>
+        <li>Form login diverifikasi token CSRF, lalu username disanitasi dan dicari dengan prepared statement.</li>
+        <li>Password diverifikasi menggunakan <code>password_verify()</code>; akun nonaktif ditolak.</li>
+        <li>Jika valid, <code>session_regenerate_id(true)</code> dijalankan dan data pengguna disimpan di session.</li>
+        <li>Session memiliki batas waktu 30 menit; setelah itu pengguna harus login kembali.</li>
+    </ol>
+
+    <h3>2.3 Alur CRUD</h3>
+    <div class="grid-2">
+        <div class="info-box">
+            <h4>Create &amp; Update</h4>
+            <p>Form POST → verifikasi CSRF → sanitasi → validasi → <code>INSERT</code>/<code>UPDATE</code> → flash message → redirect.</p>
+        </div>
+        <div class="info-box">
+            <h4>Read &amp; Delete</h4>
+            <p>Read menggunakan query dengan pencarian/filter. Delete hanya menerima POST, memverifikasi CSRF, lalu menghapus berdasarkan ID.</p>
+        </div>
+    </div>
+
+    <h3>2.4 Alur Dual Bahasa</h3>
+    <p>
+        Pilihan bahasa dikirim melalui <code>set_language.php?lang=en&amp;next=...</code>.
+        Nilai <code>lang</code> divalidasi terhadap whitelist <code>id</code>/<code>en</code>,
+        disimpan ke <code>$_SESSION['lang']</code>, lalu pengguna diarahkan kembali ke halaman
+        yang sama. Fungsi <code>t('key')</code> membaca kamus <code>lang/id.php</code> atau
+        <code>lang/en.php</code>, sehingga seluruh halaman konsisten.
+    </p>
+
+    <div class="callout">
+        <strong>Catatan keamanan:</strong> redirect hanya menerima path internal yang aman;
+        nilai bahasa tidak pernah langsung dimasukkan ke query database.
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 3. IMPLEMENTASI                                                        -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Implementasi Kode</span></div>
+
+    <h2><span class="num">03</span>Implementasi Kode</h2>
+
+    <h3>3.1 Struktur Folder</h3>
+    <pre>sim-data-mahasiswa/
+├── assets/              <span class="comment">// CSS, JavaScript, favicon</span>
+├── config/              <span class="comment">// config.php, database.php</span>
+├── database/            <span class="comment">// sim_mahasiswa.sql</span>
+├── includes/            <span class="comment">// auth, functions, header, form, validasi</span>
+├── lang/                <span class="comment">// id.php, en.php</span>
+├── students/            <span class="comment">// index, create, edit, show, delete</span>
+├── dashboard.php
+├── login.php
+├── logout.php
+├── set_language.php
+└── router.php</pre>
+
+    <h3>3.2 Validasi Server-Side</h3>
+    <p>
+        Validasi dilakukan di server, bukan hanya mengandalkan atribut HTML.
+        Setiap field memiliki aturan yang berbeda dan menggunakan percabangan
+        <code>if</code>/<code>elseif</code>.
+    </p>
+
+    <pre><span class="comment">// includes/validation.php</span>
+$nim = trim((string) ($data['nim'] ?? ''));
+<span class="keyword">if</span> ($nim === '') {
+    $errors['nim'] = t('error_nim_required');
+} <span class="keyword">elseif</span> (!preg_match('/^[0-9]{8,15}$/', $nim)) {
+    $errors['nim'] = t('error_nim_format');
+} <span class="keyword">elseif</span> (student_field_exists($pdo, 'nim', $nim, $excludeId)) {
+    $errors['nim'] = t('error_nim_duplicate');
+}
+
+<span class="keyword">if</span> ($email === '') {
+    $errors['email'] = t('error_email_required');
+} <span class="keyword">elseif</span> (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors['email'] = t('error_email_invalid');
+} <span class="keyword">elseif</span> (student_field_exists($pdo, 'email', $email, $excludeId)) {
+    $errors['email'] = t('error_email_duplicate');
+}</pre>
+
+    <h3>3.3 Sanitasi Input dan Escaping Output</h3>
+    <pre><span class="comment">// Membersihkan tag HTML dan karakter kontrol dari input</span>
+<span class="keyword">function</span> sanitize_text(?string $value): string {
+    $value = trim((string) $value);
+    $value = strip_tags($value);
+    $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value) ?? '';
+    <span class="keyword">return</span> trim(preg_replace('/\s+/u', ' ', $value) ?? '');
+}
+
+<span class="comment">// Escaping setiap output agar aman dari XSS</span>
+<span class="keyword">function</span> e(mixed $value): string {
+    <span class="keyword">return</span> htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}</pre>
+
+    <p>
+        Email divalidasi dengan <code>filter_var(..., FILTER_VALIDATE_EMAIL)</code>
+        dan nomor HP dibersihkan dari karakter selain digit, spasi, tanda hubung,
+        tanda kurung, dan <code>+</code>.
+    </p>
+
+    <h3>3.4 Prepared Statement</h3>
+    <pre><span class="comment">// students/create.php</span>
+$statement = $pdo-&gt;prepare(
+    'INSERT INTO students
+        (nim, nama, jenis_kelamin, tanggal_lahir, program_studi,
+         email, no_hp, alamat, status)
+     VALUES
+        (:nim, :nama, :jenis_kelamin, :tanggal_lahir, :program_studi,
+         :email, :no_hp, :alamat, :status)'
+);
+$statement-&gt;execute([
+    ':nim' =&gt; $data['nim'],
+    ':nama' =&gt; $data['nama'],
+    <span class="comment">// ... field lainnya</span>
+]);</pre>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 4. SESI, BAHASA, DATABASE                                              -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Session, Bahasa &amp; Basis Data</span></div>
+
+    <h2><span class="num">04</span>Session, Bahasa &amp; Basis Data</h2>
+
+    <h3>4.1 Session dan Autentikasi</h3>
+    <pre><span class="comment">// login.php — setelah kredensial valid</span>
+session_regenerate_id(true);
+$_SESSION['user'] = [
+    'id'       =&gt; (int) $user['id'],
+    'username' =&gt; (string) $user['username'],
+    'name'     =&gt; (string) $user['full_name'],
+    'role'     =&gt; (string) $user['role'],
+];
+$_SESSION['last_activity'] = time();
+
+<span class="comment">// includes/auth.php — proteksi setiap halaman</span>
+<span class="keyword">if</span> (!is_logged_in()) {
+    $_SESSION['login_redirect'] = current_request_uri();
+    flash('warning', t('login_required'));
+    redirect(url('login.php'));
+}</pre>
+
+    <p>
+        Cookie session menggunakan <code>HttpOnly</code> dan <code>SameSite=Lax</code>.
+        Session ID diperbarui saat login/logout, dan batas waktu 30 menit mencegah
+        session terbuka terlalu lama.
+    </p>
+
+    <h3>4.2 Penyimpanan Bahasa</h3>
+    <pre><span class="comment">// set_language.php</span>
+$lang = (string) ($_GET['lang'] ?? '');
+<span class="keyword">if</span> (in_array($lang, ['id', 'en'], true)) {
+    $_SESSION['lang'] = $lang;
+}
+
+$next = isset($_GET['next']) ? (string) $_GET['next'] : '';
+<span class="keyword">if</span> (!safe_next($next)) {
+    $next = url('dashboard.php');
+}
+redirect($next);</pre>
+
+    <h3>4.3 Struktur Database</h3>
+    <table>
+        <thead><tr><th style="width:28%">Tabel</th><th>Kolom Penting</th><th style="width:25%">Fungsi</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><code>users</code></td>
+                <td><code>id</code>, <code>username</code>, <code>password_hash</code>, <code>full_name</code>, <code>is_active</code>, <code>last_login_at</code></td>
+                <td>Akun administrator</td>
+            </tr>
+            <tr>
+                <td><code>students</code></td>
+                <td><code>id</code>, <code>nim</code>, <code>nama</code>, <code>jenis_kelamin</code>, <code>tanggal_lahir</code>, <code>program_studi</code>, <code>email</code>, <code>no_hp</code>, <code>alamat</code>, <code>status</code></td>
+                <td>Data mahasiswa</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        Kolom <code>nim</code> dan <code>email</code> diberi <code>UNIQUE KEY</code>
+        untuk mencegah duplikasi di level database. Indeks juga ditambahkan pada
+        nama, program studi, dan status agar pencarian lebih cepat.
+    </p>
+
+    <h3>4.4 Lapisan Keamanan</h3>
+    <ul class="checklist">
+        <li>Prepared statement PDO</li>
+        <li>Token CSRF pada semua form POST</li>
+        <li>Escaping output dengan htmlspecialchars()</li>
+        <li>Password bcrypt (password_hash)</li>
+        <li>Session regeneration</li>
+        <li>Cookie HttpOnly + SameSite</li>
+        <li>Validasi duplikasi NIM/email</li>
+        <li>Proteksi folder sensitif</li>
+    </ul>
+
+    <div class="callout">
+        <strong>Hasil pengujian:</strong> akses langsung ke <code>config/config.php</code>
+        dan file <code>.sql</code> ditolak dengan HTTP 403. Login tanpa hak akses
+        diarahkan ke halaman login disertai pesan peringatan.
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 5. HASIL: LOGIN & DASHBOARD                                            -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Hasil Implementasi · Halaman Login</span></div>
+
+    <h2><span class="num">05</span>Hasil Implementasi</h2>
+    <p class="lead">Seluruh antarmuka menggunakan desain responsif, ikon SVG inline, dan komponen CSS tanpa dependensi eksternal.</p>
+
+    <h3>5.1 Halaman Login</h3>
+    <div class="figure small-figure">
+        <img src="screenshots/01-login.png" alt="Halaman login SIAKAD Mini">
+        <figcaption>Gambar 1. Halaman login dengan pilihan bahasa, form POST, akun demo, dan informasi keamanan session.</figcaption>
+    </div>
+
+    <p>
+        Form login mengirim data melalui metode POST. Username disanitasi, password
+        diverifikasi terhadap hash di database, dan token CSRF diperiksa sebelum proses
+        autentikasi. Pesan error dibuat generik agar tidak membocorkan informasi akun.
+    </p>
+
+    <div class="callout">
+        <strong>Akun demo:</strong> username <code>admin</code> dan password <code>Admin123!</code>.
+        Password disimpan di database sebagai hash bcrypt, bukan teks biasa.
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 6. DASHBOARD                                                           -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Hasil Implementasi · Dashboard</span></div>
+
+    <h3 style="margin-top:0">5.2 Dashboard</h3>
+    <p>
+        Dashboard menampilkan ringkasan total mahasiswa, jumlah mahasiswa aktif,
+        mahasiswa cuti, mahasiswa lulus, lima data terbaru, dan sebaran program studi.
+        Data diambil menggunakan agregasi SQL dan ditampilkan secara aman.
+    </p>
+
+    <div class="figure">
+        <img src="screenshots/02-dashboard-full.png" alt="Dashboard SIAKAD Mini">
+        <figcaption>Gambar 2. Dashboard dengan kartu statistik, mahasiswa terbaru, sebaran program studi, dan navigasi utama.</figcaption>
+    </div>
+
+    <div class="callout">
+        <strong>Session aktif:</strong> nama pengguna diambil dari <code>$_SESSION['user']['name']</code>.
+        Menu sidebar dan tombol logout hanya tampil pada halaman yang dilindungi.
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 7. DAFTAR & PENCARIAN                                                  -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Hasil Implementasi · Read</span></div>
+
+    <h3 style="margin-top:0">5.3 Daftar Mahasiswa</h3>
+    <p>
+        Halaman Read menampilkan seluruh data dalam tabel HTML. Tersedia pencarian
+        berdasarkan NIM, nama, email, atau nomor HP, filter status dan program studi,
+        serta paginasi delapan data per halaman.
+    </p>
+
+    <div class="figure">
+        <img src="screenshots/03-students-full.png" alt="Daftar mahasiswa">
+        <figcaption>Gambar 3. Daftar mahasiswa dengan aksi lihat, ubah, dan hapus.</figcaption>
+    </div>
+
+    <div class="figure two-up">
+        <div>
+            <img src="screenshots/09-search-filter.png" alt="Pencarian dan filter mahasiswa">
+        </div>
+        <div>
+            <img src="screenshots/08-students-english.png" alt="Daftar mahasiswa dalam bahasa Inggris">
+        </div>
+        <figcaption>Gambar 4. Pencarian + filter (kiri) dan antarmuka bahasa Inggris (kanan).</figcaption>
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 8. CREATE & VALIDATION                                                 -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Hasil Implementasi · Create &amp; Validasi</span></div>
+
+    <h3 style="margin-top:0">5.4 Tambah Data Mahasiswa</h3>
+    <p>
+        Form tambah data menggunakan metode POST dan terdiri dari tiga bagian:
+        identitas, data akademik, serta kontak dan alamat. Setiap field wajib
+        divalidasi di server sebelum disimpan.
+    </p>
+
+    <div class="figure">
+        <img src="screenshots/04-create-form-full.png" alt="Form tambah mahasiswa">
+        <figcaption>Gambar 5. Form tambah mahasiswa dengan struktur field yang terkelompok.</figcaption>
+    </div>
+
+    <h3>5.5 Validasi Server-Side</h3>
+    <div class="figure">
+        <img src="screenshots/05-validation-errors.png" alt="Pesan validasi form">
+        <figcaption>Gambar 6. Pesan validasi tampil per field setelah form kosong dikirim.</figcaption>
+    </div>
+
+    <p>
+        Jika ada kesalahan, data yang sudah diisi tetap dipertahankan, pesan error
+        ditampilkan di ringkasan dan di bawah field terkait, dan tidak ada data yang
+        dikirim ke database.
+    </p>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 9. DETAIL & EDIT                                                       -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Hasil Implementasi · Detail &amp; Update</span></div>
+
+    <h3 style="margin-top:0">5.6 Detail Mahasiswa</h3>
+    <p>
+        Halaman detail menampilkan profil mahasiswa, informasi pribadi, data akademik,
+        dan kontak. Halaman ini juga menjadi titik masuk untuk mengubah atau menghapus data.
+    </p>
+
+    <div class="figure detail-fig">
+        <img src="screenshots/06-student-detail.png" alt="Detail mahasiswa">
+        <figcaption>Gambar 7. Halaman detail mahasiswa Andi Pratama.</figcaption>
+    </div>
+
+    <h3>5.7 Ubah Data Mahasiswa</h3>
+    <div class="figure detail-fig">
+        <img src="screenshots/07-edit-form-full.png" alt="Form edit mahasiswa">
+        <figcaption>Gambar 8. Form edit dengan data lama terisi otomatis; NIM/email dicek duplikasinya dengan mengecualikan ID saat ini.</figcaption>
+    </div>
+
+    <div class="callout">
+        <strong>Update:</strong> query <code>UPDATE students ... WHERE id = :id</code>
+        hanya mengubah satu baris berdasarkan ID. Setelah berhasil, pengguna diarahkan
+        ke halaman detail dengan flash message.
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 10. DUAL BAHASA & RESPONSIF                                            -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Dual Bahasa &amp; Responsivitas</span></div>
+
+    <h2><span class="num">06</span>Dual Bahasa &amp; Responsivitas</h2>
+
+    <h3>6.1 Antarmuka Bahasa Inggris</h3>
+    <p>
+        Tombol ID/EN tersedia di header setiap halaman dan halaman login. Pilihan
+        disimpan pada <code>$_SESSION['lang']</code>, sehingga tetap aktif saat pengguna
+        berpindah halaman atau membuka form.
+    </p>
+
+    <div class="figure english-fig">
+        <img src="screenshots/08-dashboard-english.png" alt="Dashboard dalam bahasa Inggris">
+        <figcaption>Gambar 9. Dashboard dalam bahasa Inggris; seluruh label, status, program studi, dan format tanggal ikut berubah.</figcaption>
+    </div>
+
+    <h3>6.2 Tampilan Mobile</h3>
+    <div class="figure-row">
+        <div class="figure">
+            <img src="screenshots/10-mobile-dashboard.png" alt="Dashboard versi mobile" style="width:46%; margin:0 auto;">
+            <figcaption>Gambar 10. Tampilan mobile 390 px dengan sidebar off-canvas.</figcaption>
+        </div>
+        <div>
+            <div class="info-box" style="margin-top:2mm">
+                <h4>Responsif</h4>
+                <p>Sidebar berubah menjadi drawer, kartu statistik menjadi satu kolom, filter menyesuaikan lebar, dan tabel dapat digulir horizontal.</p>
+            </div>
+            <div class="info-box" style="margin-top:3mm">
+                <h4>Konsistensi bahasa</h4>
+                <p>Flash message, validasi, label tombol, status, program studi, dan format tanggal mengikuti bahasa aktif.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — Karmilazulianti (10124232)</div>
+</section>
+
+<!-- ====================================================================== -->
+<!-- 11. PENGUJIAN & KESIMPULAN                                             -->
+<!-- ====================================================================== -->
+<section class="page">
+    <div class="page-label"><strong>Laporan Tugas 2</strong><span>Pengujian &amp; Kesimpulan</span></div>
+
+    <h2><span class="num">07</span>Pengujian &amp; Kesimpulan</h2>
+
+    <h3>7.1 Hasil Pengujian</h3>
+    <table class="test-table">
+        <thead><tr><th style="width:40%">Skenario</th><th style="width:18%">Hasil</th><th>Keterangan</th></tr></thead>
+        <tbody>
+            <tr><td>Akses dashboard tanpa login</td><td><span class="chip green">Berhasil</span></td><td>Redirect ke login + pesan peringatan</td></tr>
+            <tr><td>Login password salah</td><td><span class="chip green">Berhasil</span></td><td>Ditolak dengan pesan generik</td></tr>
+            <tr><td>Login akun demo</td><td><span class="chip green">Berhasil</span></td><td>Masuk ke dashboard</td></tr>
+            <tr><td>Tambah data valid</td><td><span class="chip green">Berhasil</span></td><td>Data tersimpan dan tampil di detail</td></tr>
+            <tr><td>Tambah NIM duplikat</td><td><span class="chip green">Berhasil</span></td><td>Validasi menolak penyimpanan</td></tr>
+            <tr><td>Submit form kosong</td><td><span class="chip green">Berhasil</span></td><td>Delapan pesan validasi tampil</td></tr>
+            <tr><td>Ubah nomor HP</td><td><span class="chip green">Berhasil</span></td><td>Perubahan tersimpan</td></tr>
+            <tr><td>Hapus data</td><td><span class="chip green">Berhasil</span></td><td>Data hilang setelah konfirmasi</td></tr>
+            <tr><td>Pencarian + filter</td><td><span class="chip green">Berhasil</span></td><td>Hasil sesuai kriteria</td></tr>
+            <tr><td>Ganti bahasa saat filter aktif</td><td><span class="chip green">Berhasil</span></td><td>Query tetap dipertahankan</td></tr>
+            <tr><td>Akses langsung file konfigurasi/SQL</td><td><span class="chip green">Berhasil</span></td><td>HTTP 403 Forbidden</td></tr>
+        </tbody>
+    </table>
+
+    <h3>7.2 Kesimpulan</h3>
+    <div class="conclusion">
+        <p>
+            Aplikasi <strong>SIAKAD Mini</strong> berhasil dibangun menggunakan PHP murni
+            dan MySQL/MariaDB. Seluruh kebutuhan tugas telah dipenuhi: form POST dengan
+            validasi dan sanitasi, koneksi database, CRUD lengkap, otentikasi session,
+            serta dual bahasa yang konsisten. Penerapan prepared statement, CSRF token,
+            escaping output, dan proteksi session membuat aplikasi lebih aman dibanding
+            implementasi CRUD dasar.
+        </p>
+        <p style="margin-bottom:0">
+            Aplikasi dapat dijalankan melalui XAMPP atau PHP built-in server, dan
+            dilengkapi data contoh serta akun demo agar mudah diuji.
+        </p>
+    </div>
+
+    <h3>7.3 Saran Pengembangan</h3>
+    <ul>
+        <li>Menambahkan fitur manajemen pengguna dan hak akses (role-based access control).</li>
+        <li>Menambahkan ekspor data ke CSV/Excel dan cetak laporan.</li>
+        <li>Menambahkan unggah foto mahasiswa dan validasi tipe file.</li>
+        <li>Menerapkan HTTPS dan password policy pada lingkungan produksi.</li>
+    </ul>
+
+    <div class="signature">
+        <div>
+            <div class="line"></div>
+            <strong>Karmilazulianti</strong>
+            <span>NIM 10124232</span>
+        </div>
+    </div>
+
+    <div class="footer-note">Laporan Tugas 2 — SIAKAD Mini · Oktober 2026</div>
+</section>
+
+</body>
+</html>
