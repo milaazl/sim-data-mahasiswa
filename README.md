@@ -2,6 +2,8 @@
 
 Sistem Informasi Manajemen Data Sederhana untuk pengelolaan data mahasiswa. Dibangun dengan **PHP murni (native)** dan **MySQL/MariaDB**, dilengkapi otentikasi berbasis session, CRUD lengkap, validasi server-side, sanitasi input, serta antarmuka **dua bahasa** (Indonesia dan Inggris).
 
+**Repository:** <https://github.com/milaazl/sim-data-mahasiswa>
+
 ![Dashboard SIAKAD Mini](docs/screenshots/02-dashboard.png)
 
 ## Daftar Isi
